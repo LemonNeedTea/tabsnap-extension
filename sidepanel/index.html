@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabSnap — Web Table &amp; List Exporter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-mark">TS</div>
+        <div class="brand-text">
+          <h1>TabSnap</h1>
+          <span class="subtitle" id="pageTitle" data-i18n="readyToScan">Ready to scan</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <select id="langSelect" class="lang-select" aria-label="Language"></select>
+        <button id="btnRescan" class="icon-btn" title="Rescan current page">↻</button>
+      </div>
+    </header>
+
+    <!-- Status / Error Banner -->
+    <div id="alertBox" class="alert hidden"></div>
+
+    <!-- Candidate Selector Card -->
+    <section class="card">
+      <div class="card-row">
+        <div class="candidate-info">
+          <span class="pill" id="candidateType" data-i18n="noSelection">No Selection</span>
+          <span class="meta" id="candidateStats">0 rows × 0 cols</span>
+        </div>
+        <div class="btn-group">
+          <button id="btnPrevCand" class="btn-sm" disabled title="Previous area">‹</button>
+          <span class="counter" id="candCounter">0/0</span>
+          <button id="btnNextCand" class="btn-sm" disabled title="Next area">›</button>
+        </div>
+      </div>
+      <div class="card-row options-row">
+        <button id="btnManualPick" class="btn-outline" data-i18n="manualPickBtn">Manual 2-Click Pick</button>
+        <div class="toggle-group">
+          <label class="toggle">
+            <input type="checkbox" id="chkLinks" checked />
+            <span data-i18n="linksLabel">Links</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="chkImages" />
+            <span data-i18n="imagesLabel">Images</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pagination Card -->
+    <section class="card">
+      <div class="card-header-sm">
+        <span class="section-title" data-i18n="multiPageTitle">Multi-Page Capture</span>
+      </div>
+      <div class="segmented" id="paginateModes">
+        <button class="seg-btn active" data-mode="single" data-i18n="modeSingle">Single Page</button>
+        <button class="seg-btn" data-mode="click" data-i18n="modeClick">Click Next</button>
+        <button class="seg-btn" data-mode="scroll" data-i18n="modeScroll">Infinite Scroll</button>
+      </div>
+
+      <div id="paginateControls" class="paginate-controls hidden">
+        <div id="nextBtnRow" class="card-row">
+          <button id="btnPickNext" class="btn-outline" data-i18n="pickNextBtn">Pick "Next" Button</button>
+          <span id="nextBtnLabel" class="muted-text" data-i18n="notSelected">Not selected</span>
+        </div>
+        <div class="card-row">
+          <label class="inline-field">
+            <span data-i18n="maxPagesLabel">Max pages</span>
+            <input type="number" id="inputMaxPages" min="2" max="100" value="10" />
+          </label>
+          <button id="btnStartPaginate" class="btn-primary-sm" data-i18n="startCapture">Start Capture</button>
+          <button id="btnStopPaginate" class="btn-danger-sm hidden" data-i18n="stopCapture">Stop</button>
+        </div>
+        <div id="paginateProgress" class="progress-text hidden"></div>
+      </div>
+    </section>
+
+    <!-- Column Manager + Data Preview -->
+    <section class="preview-section">
+      <div class="preview-header">
+        <span class="section-title" data-i18n="dataPreviewTitle">Data Preview</span>
+        <span class="muted-text" id="previewMeta" data-i18n="renameHint">Click any header to rename</span>
+      </div>
+      <div class="table-wrap" id="tableWrap">
+        <div class="empty-state" id="emptyState">
+          <p data-i18n="emptyStateText">No tables or lists detected yet.</p>
+          <button id="btnEmptyRescan" class="btn-outline" data-i18n="scanActiveTabBtn">Scan Active Tab</button>
+        </div>
+        <table id="previewTable" class="hidden">
+          <thead id="previewHead"></thead>
+          <tbody id="previewBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Export Footer -->
+    <footer class="footer">
+      <div class="export-grid">
+        <button id="btnExportXlsx" class="btn-primary" data-i18n="exportExcelBtn">Export Excel (.xlsx)</button>
+        <button id="btnExportCsv" class="btn-secondary" data-i18n="exportCsvBtn">Export CSV</button>
+      </div>
+      <div class="copy-row">
+        <button id="btnCopyTsv" class="btn-ghost" data-i18n="copySheetsBtn">Copy for Sheets / Excel</button>
+        <button id="btnCopyMd" class="btn-ghost" data-i18n="copyMdBtn">Copy Markdown</button>
+      </div>
+      <div class="footer-note" id="limitNote" data-i18n="freeForeverNote">
+        100% Free · Unlimited rows · Local &amp; private processing
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
